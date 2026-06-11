@@ -93,7 +93,7 @@ Para instalar y ejecutar el proyecto localmente, seguir los siguientes pasos:
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/usuario/automation-exercise-qa.git
+git clone https://github.com/walterflores056/automation-exercise-qa.git
 ```
 ### 2. Ingresar a la carpeta del proyecto
 ```bash
