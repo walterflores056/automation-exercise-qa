@@ -1,164 +1,185 @@
-# Reto Técnico QA Front 
+# Reto Técnico — Automation Exercise (QA)
 
-## Descripción
-Este proyecto corresponde a una automatización web desarrollada sobre el portal Automation Exercise:
-https://www.automationexercise.com/
+Proyecto de automatización funcional para el sitio https://www.automationexercise.com/.
+Automatiza flows clave (login, carrito y compra end-to-end) usando BDD (Cucumber) y Page Object Model.
 
-El objetivo es automatizar pruebas funcionales de regresión para los flujos de login, carrito de compras 
-y un flujo end to end de compra, aplicando buenas prácticas de automatización QA con enfoque BDD.
+Estado: listo para ejecución local y CI.
 
 ---
 
-## Tecnologías Utilizadas
-* Selenium
-* Cucumber
-* Java
-* Maven
-* JUnit 4
-* Page Object Model (POM)
+## Tecnologías utilizadas
+- Lenguaje: Java 17
+- Frameworks: Selenium, Cucumber, JUnit 4
+- Build: Maven
+- Diseño: Page Object Model (Pages / Actions / Questions / Step Definitions)
+- Gherkin para definición de escenarios
+- Reportes: Cucumber HTML y JSON
+- Git para control de versiones
+- IntelliJ IDEA Community Edition como IDE recomendado
 
 ---
 
-## Arquitectura del Proyecto
-El framework está construido bajo el patrón de diseño Page Object Model (POM), separando 
-responsabilidades para facilitar mantenimiento, escalabilidad y reutilización.
+## Estructura del repositorio
 
+El proyecto utiliza una arquitectura basada en Page Object Model, organizada por responsabilidades:
+
+```text
+automation-exercise-qa/
+├─ pom.xml
+├─ README.md
+├─ src
+│  ├─ main
+│  │  └─ java
+│  │     └─ com/automationexercise/
+│  │        └─ ... (clases de la aplicación si aplica)
+│  └─ test
+│     ├─ java
+│     │  └─ com/automationexercise
+│     │     ├─ actions
+│     │     │  ├─ CheckoutActions.java
+│     │     │  ├─ LoginActions.java
+│     │     │  ├─ OrderActions.java
+│     │     │  ├─ PaymentActions.java
+│     │     │  └─ ProductActions.java
+│     │     ├─ hooks
+│     │     │  └─ Hooks.java
+│     │     ├─ pages
+│     │     │  ├─ BasePage.java
+│     │     │  ├─ CartPage.java
+│     │     │  ├─ CheckoutPage.java
+│     │     │  ├─ HomePage.java
+│     │     │  ├─ LoginPage.java
+│     │     │  ├─ OrderPlacedPage.java
+│     │     │  ├─ PaymentPage.java
+│     │     │  └─ ProductsPage.java
+│     │     ├─ questions
+│     │     │  ├─ CartQuestions.java
+│     │     │  ├─ LoginQuestions.java
+│     │     │  └─ OrderQuestions.java
+│     │     ├─ runners
+│     │     │  └─ TestRunner.java
+│     │     ├─ stepdefinitions
+│     │     │  ├─ LoginStepDefinitions.java
+│     │     │  └─ ProductStepDefinitions.java
+│     │     └─ utils
+│     │        ├─ Constants.java
+│     │        └─ DriverManager.java
+│     └─ resources
+│        └─ features
+│           ├─ login.feature
+│           ├─ products.feature
+│           └─ endtoend.feature
+└─ target/ (artefactos de build)
+```
 * features: Contiene los escenarios escritos en lenguaje Gherkin.
 * stepdefinitions: Contiene la conexión entre los pasos escritos en Gherkin y el código Java.
 * pages: Contiene las clases que representan las páginas del portal web.
 * actions: Contiene los flujos funcionales de negocio.
 * questions: Contiene validaciones y consultas sobre el estado de la aplicación.
 * hooks: Contiene acciones que se ejecutan antes y después de cada escenario.
-* utils: Contiene utilidades generales del framework.
+* runners: Contiene la clase que configura y ejecuta los tests.
+* utils: Contiene utilidades generales del framework como el DriverManager para manejar el WebDriver.
+* target: Carpeta generada por Maven que contiene los artefactos de build, incluyendo los reportes de pruebas.
 
 ---
 
-## Estructura del Proyecto
+## Precondiciones (local)
 
-```text
-automation-exercise-qa
-│
-├── pom.xml
-├── README.md
-│
-└── src
-    └── test
-        ├── java
-        │   └── com
-        │       └── automationexercise
-        │           ├── actions
-        │           ├── hooks
-        │           ├── pages
-        │           ├── questions
-        │           ├── runners
-        │           ├── stepdefinitions
-        │           └── utils
-        │
-        └── resources
-            └── features
-                ├── login.feature
-                ├── products.feature
-                └── endtoend.feature
-```
+- Java JDK 17
+- Maven
+- Google Chrome
+- Git (para clonar el repositorio)
+- IntelliJ IDEA Community Edition
 
----
+Verifica desde PowerShell:
 
-## Precondiciones
-Antes de ejecutar el proyecto, se debe contar con lo siguiente instalado:
-
-Java JDK 17
-Maven
-Google Chrome
-IntelliJ IDEA Community Edition o cualquier IDE compatible con Maven
-
-Validar instalación desde terminal:
-
-java -version
-mvn -version
-
----
-
-## Datos de prueba
-
-El flujo de login exitoso requiere un usuario previamente registrado en Automation Exercise.
-
-Los datos utilizados en los escenarios se encuentran parametrizados en los archivos .feature 
-mediante Scenario Outline y tablas Examples.
-
----
-
-## Instalación del proyecto
-
-Para instalar y ejecutar el proyecto localmente, seguir los siguientes pasos:
-
-### 1. Clonar el repositorio
-```bash
-git clone https://github.com/walterflores056/automation-exercise-qa.git
-```
-### 2. Ingresar a la carpeta del proyecto
-```bash
-cd automation-exercise-qa
-```
-### 3. Verificar herramientas necesarias
-Antes de ejecutar las pruebas, validar que Java, Maven y Git estén instalados correctamente:
-```bash
+```powershell
 java -version
 mvn -version
 git --version
 ```
-El proyecto fue desarrollado usando **Java 17**.
-
-### 4. Descargar dependencias
-Maven descargará automáticamente las dependencias definidas en el archivo `pom.xml`.
-```bash
-mvn clean install -DskipTests
-```
-### 5. Ejecutar una prueba de validación
 
 ---
 
-## Ejecución de pruebas
+## Instalación y dependencias
 
-* Ejecutar todos los escenarios
+1. Clona el repositorio:
+
+```bash
+git clone https://github.com/walterflores056/automation-exercise-qa.git
+cd automation-exercise-qa
+```
+
+2. Descarga dependencias:
+
+```bash
+mvn clean install -DskipTests
+```
+
+---
+
+## Ejecutar pruebas
+
+Ejecutar todos los escenarios:
+
+```bash
 mvn clean test
-* Ejecutar todo el feature de login
+```
+
+Ejecutar un feature por tag (ejemplo `@login`):
+
+```bash
 mvn clean test "-Dcucumber.filter.tags=@login"
-* Ejecutar todo el feature de productos
+```
+
+Ejecutar un feature por tag (ejemplo `@products`):
+
+```bash
 mvn clean test "-Dcucumber.filter.tags=@products"
-* Ejecutar todo el feature end to end
+```
+
+Ejecutar un feature por tag (ejemplo `@endtoend`):
+
+```bash
 mvn clean test "-Dcucumber.filter.tags=@endtoend"
+```
 
 ---
 
 ## Escenarios automatizados
 
-login.feature
-* Login exitoso con credenciales válidas.
-* Login fallido con credenciales inválidas.
-
-products.feature
-* Agregar varios productos al carrito desde la página de productos.
-
-endtoend.feature
-* Iniciar sesión con usuario registrado. 
-* Agregar varios productos al carrito. 
-* Validar productos agregados. 
-* Proceder con checkout. 
-* Ingresar comentario de orden. 
-* Completar información de pago. 
-* Confirmar compra. 
-* Validar orden realizada. 
-* Cerrar sesión.
+* `@login`:
+    - Login exitoso con credenciales válidas.
+    - Login fallido con credenciales inválidas.
+* `@products`:
+    - Agregar varios productos al carrito desde la página de productos.
+    - Validar que los productos agregados se visualizan correctamente en el carrito.
+* `@endtoend`:
+    - Iniciar sesión con usuario registrado.
+    - Ingresar a la página de productos.
+    - Agregar varios productos al carrito.
+    - Validar productos en el carrito.
+    - Proceder con checkout.
+    - Agregar comentario de orden.
+    - Completar datos de tarjeta.
+    - Confirmar pago.
+    - Validar mensaje de orden realizada.
+    - Continuar después de la orden.
+    - Cerrar sesión.
+    - Validar retorno a opción de login.
 
 ---
 
-## Reportes
+## Reportes y artefactos
 
-El proyecto genera reporte HTML de Cucumber en la siguiente ruta:
-target/cucumber-reports/cucumber.html
+- Reporte HTML generado por Cucumber: `target/cucumber-reports/cucumber.html`
+- Reporte JSON: `target/cucumber-reports/cucumber.json`
+        
+Abrir desde PowerShell:
 
-Para abrirlo desde PowerShell:
+```powershell
 start target\cucumber-reports\cucumber.html
+```
 
 El reporte incluye:
 - Feature ejecutado.
@@ -169,19 +190,23 @@ El reporte incluye:
 
 ---
 
-## Buenas Prácticas Implementadas
-- Uso de Page Object Model.
-- Separación de responsabilidades por capas.
+## Buenas prácticas y decisiones de diseño
+
+- Separación clara: Pages (selectores), Actions (flujos), Questions (consultas/asserts).
+- Uso de esperas explícitas en `BasePage` para evitar `Thread.sleep`.
+- Bloqueo de solicitudes publicitarias en `DriverManager` para mejorar estabilidad.
+- Capturas automáticas tras cada step (ajustable).
+- Recomendación futura: migrar `DriverManager` a `ThreadLocal<WebDriver>` para permitir paralelismo.
+- Uso de `Scenario Outline` y tablas `Examples` para mantener datos de prueba organizados.
 - Step Definitions limpios y legibles.
-- Escenarios escritos en Gherkin.
-- Uso de Scenario Outline para pruebas dinámicas.
-- Reutilización de métodos comunes.
-- Centralización del WebDriver.
-- Uso de esperas explícitas.
-- Evita el uso de Thread.sleep.
-- Generación de reportes Cucumber.
-- Capturas automáticas por step.
-- Bloqueo de recursos publicitarios desde la configuración del navegador para mejorar estabilidad.
+- 
+
+---
+
+## Datos de prueba
+
+Los escenarios usan `Scenario Outline` y tablas `Examples` dentro de los `.feature`.
+Esto permite mantener los datos de prueba organizados y fácilmente modificables sin tocar el código Java.
 
 ---
 

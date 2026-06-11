@@ -16,7 +16,6 @@ import org.junit.runner.RunWith;
                 "html:target/cucumber-reports/cucumber.html",
                 "json:target/cucumber-reports/cucumber.json"
         },
-        tags = "@products",
         monochrome = true
 )
 public class TestRunner {
